@@ -1,8 +1,8 @@
 ---
 name: "Ilyes Smaoui"
 title: "Software engineer"
-pitch: ""
-currently: ""
+pitch: "C++ software engineer with experience in Linux, low-latency systems and telecom security."
+currently: "Always learning, with a broad interest in software engineering."
 photo: "/res/img/IS-PP-min.jpg"
 photo_alt: "Photo of Ilyes Smaoui"
 cv_pdf: ""
@@ -10,7 +10,7 @@ email: "ilyes.smaoui@yahoo.fr"
 linkedin: "https://www.linkedin.com/in/ilyes-smaoui/"
 github: "https://github.com/ilyes-smaouii"
 location: "Paris area"
-contact_invitation: ""
+contact_invitation: "Want to talk about software engineering? Send me an email."
 ---
 
 ## About
@@ -62,7 +62,7 @@ Simulated stock-price paths with Geometric Brownian Motion and priced options wi
 ### Text-data visualisation platform
 
 - Summary: A web interface for linguistic research users (university project).
-- Status:
+- Status: Completed (university project, 2023-2024)
 - Tags: Flask, Angular
 - Repository:
 - Demo:
@@ -104,7 +104,7 @@ French (native), English (fluent, C2), Italian (B2), Arabic (B1), Spanish (B1)
 *February - July 2025*
 
 - Added features to an existing C++ market-data feed handler.
-- Built a standalone low-latency proof of concept with its own small protocol. Refactoring its network stack (Aeron vs ZeroMQ) reduced latency by 30%.
+- Built a standalone low-latency proof of concept with its own small protocol. Refactored its network stack (Aeron vs ZeroMQ) to reduce latency.
 
 ### Security Auditor Intern, P1 Security (Paris)
 *May - September 2023*
@@ -117,7 +117,7 @@ French (native), English (fluent, C2), Italian (B2), Arabic (B1), Spanish (B1)
 - **University of Milan**: academic exchange in Computer Science, 2023 - 2024
 - **MPSI / MP preparatory classes** (Mathematics and Physics), 2018 - 2021
 
-## Learning and open source
+## Learning
 
 - System Programming: Master OS, Memory, and Network Code (Udemy)
 - Linux System Programming Techniques & Concepts (Udemy)

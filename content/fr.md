@@ -1,8 +1,8 @@
 ---
 name: "Ilyes Smaoui"
 title: "Ingénieur logiciel"
-pitch: ""
-currently: ""
+pitch: "Ingénieur logiciel C++ : Linux, systèmes à faible latence et sécurité des télécoms."
+currently: "Toujours en train d'apprendre, avec un large intérêt pour l'informatique."
 photo: "/res/img/IS-PP-min.jpg"
 photo_alt: "Photo d'Ilyes Smaoui"
 cv_pdf: ""
@@ -10,7 +10,7 @@ email: "ilyes.smaoui@yahoo.fr"
 linkedin: "https://www.linkedin.com/in/ilyes-smaoui/"
 github: "https://github.com/ilyes-smaouii"
 location: "Région parisienne"
-contact_invitation: ""
+contact_invitation: "Envie de parler d'informatique ? Écrivez-moi."
 ---
 
 ## À propos
@@ -23,7 +23,7 @@ Ingénieur logiciel en région parisienne, diplômé d'une école d'ingénieur e
 
 - Résumé: Framework de simulation réseau en C++.
 - Statut: Prototype à un stade précoce
-- Mots-clés: C++, networking, event-driven
+- Mots-clés: C++, réseau, événementiel
 - Dépôt: https://github.com/ilyes-smaouii/nw-sim
 - Démo:
 - Image:
@@ -62,7 +62,7 @@ Simulation de trajectoires de cours par mouvement brownien géométrique et valo
 ### Plateforme de visualisation de textes
 
 - Résumé: Interface web pour des utilisateurs en recherche linguistique (projet universitaire).
-- Statut:
+- Statut: Terminé (projet universitaire, 2023-2024)
 - Mots-clés: Flask, Angular
 - Dépôt:
 - Démo:
@@ -104,7 +104,7 @@ Français (natif), anglais (courant, C2), italien (B2), arabe (B1), espagnol (B1
 *Février - juillet 2025*
 
 - Ajout de fonctionnalités à un gestionnaire de flux de données de marché existant en C++.
-- Développement d'un prototype autonome à faible latence avec son propre protocole. Le refactoring de sa stack réseau (Aeron vs ZeroMQ) a réduit la latence de 30 %.
+- Développement d'un prototype autonome à faible latence avec son propre protocole. Refactoring de sa stack réseau (Aeron vs ZeroMQ) pour réduire la latence.
 
 ### Stagiaire auditeur sécurité, P1 Security (Paris)
 *Mai - septembre 2023*
@@ -117,7 +117,7 @@ Français (natif), anglais (courant, C2), italien (B2), arabe (B1), espagnol (B1
 - **Université de Milan** : échange académique en informatique, 2023 - 2024
 - **Classes préparatoires MPSI / MP** (mathématiques et physique), 2018 - 2021
 
-## Formation continue et open source
+## Formation continue
 
 - System Programming: Master OS, Memory, and Network Code (Udemy)
 - Linux System Programming Techniques & Concepts (Udemy)
