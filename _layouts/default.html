@@ -98,9 +98,9 @@
       <p>{{ invitation | escape }}</p>
       {%- endif %}
       <p class="buttons start">
-        {%- if email != "" %}<a class="button primary" href="mailto:{{ email }}">{{ email }}</a>{% endif %}
-        {%- if linkedin != "" %}<a class="button" href="{{ linkedin }}">{{ linkedin | remove: "https://" | remove: "www." | split: "/" | join: "/" }}</a>{% endif %}
-        {%- if github != "" %}<a class="button" href="{{ github }}">{{ github | remove: "https://" }}</a>{% endif %}
+        {%- if email != "" %}<a class="button primary" href="mailto:{{ email }}">{{ ui.email }}</a>{% endif %}
+        {%- if linkedin != "" %}<a class="button" href="{{ linkedin }}">LinkedIn</a>{% endif %}
+        {%- if github != "" %}<a class="button" href="{{ github }}">GitHub</a>{% endif %}
       </p>
       {%- if location != "" %}
       <p class="muted">{{ location | escape }}</p>
