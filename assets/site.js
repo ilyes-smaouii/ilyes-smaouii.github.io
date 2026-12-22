@@ -77,7 +77,7 @@ function card(article) {
   }
   title.after(...top);
 
-  const links = el("p", "buttons start");
+  const links = el("p", "buttons");
   for (const key of ["repository", "demo"]) {
     if (!/^(https?:\/\/|\/)/.test(values[key] || "")) continue;
     const a = el("a", "button", values[key + "_text"] || fields[key]);
