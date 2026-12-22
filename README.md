@@ -25,11 +25,12 @@ The site is built by GitHub Pages (Jekyll) from `main`. All the page text is in 
 | `content/en.md` | English, at `/` (the default page) |
 | `content/fr.md` | French, at `/fr/` |
 
-- The block between the `---` lines holds the name, pitch, buttons and contact details. A field left as `""` is hidden. A link field such as `email` or `github` takes its link text from `email_text`, `github_text` and so on; if empty, a default label is used.
+- The block between the `---` lines holds the name, pitch and contact links. A field left as `""` is hidden. A link field such as `email` or `github` takes its link text from `email_text`, `github_text` and so on; if empty, a default label is used.
+- `location` and `contact_invitation` are not shown at the moment.
 - `## Heading` makes a section and an entry in the top menu. A section with no text is hidden.
 - `### Title` makes an entry. With a `- Summary:`, `- Tags:`... list it becomes a project card (empty fields are hidden). With an `*italic*` dates line it joins a timeline. With only a comma-separated line it becomes tags.
 
-Other files: `_layouts/default.html` (structure), `assets/style.css` (style), `assets/site.js` (theme button, cards), `_data/ui.yml` (button labels).
+Other files: `_layouts/default.html` (structure), `assets/style.css` (style), `assets/site.js` (theme button, cards), `_data/ui.yml` (interface labels).
 
 ## Preview before merging
 

@@ -4,8 +4,6 @@
 {%- assign email = page.email | default: "" -%}
 {%- assign linkedin = page.linkedin | default: "" -%}
 {%- assign github = page.github | default: "" -%}
-{%- assign location = page.location | default: "" -%}
-{%- assign invitation = page.contact_invitation | default: "" -%}
 {%- comment -%} A link field x takes its text from x_text, if filled in. {%- endcomment -%}
 {%- assign cv_text = page.cv_pdf_text | default: ui.cv -%}
 {%- assign email_text = page.email_text | default: ui.email -%}
@@ -13,11 +11,9 @@
 {%- assign github_text = page.github_text | default: "GitHub" -%}
 {%- assign currently = page.currently | default: "" -%}
 {%- assign photo = page.photo | default: "" -%}
-{%- assign has_contact = email | append: linkedin | append: github | append: location | append: invitation -%}
+{%- assign has_links = email | append: github | append: linkedin | append: cv -%}
 {%- comment -%} Cut the page text at each "## " heading to build the menu. {%- endcomment -%}
 {%- assign parts = content | split: '<h2 id="' -%}
-{%- assign projects_id = "" -%}
-{%- assign tags_label = ui.fields.tags | append: ":" -%}
 {%- capture menu -%}
   {%- for part in parts offset: 1 -%}
     {%- assign id = part | split: '"' | first -%}
@@ -26,7 +22,6 @@
     {%- assign body = pieces[1] | strip -%}
     {%- if body != "" %}
       <li><a href="#{{ id }}">{{ heading }}</a></li>
-      {%- if body contains tags_label %}{% assign projects_id = id %}{% endif -%}
     {%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
@@ -47,9 +42,6 @@
 <body data-fields='{{ ui.fields | jsonify }}'>
   <nav class="bar">
     <ul class="menu">
-      {%- if has_contact != "" %}
-      <li><a href="#contact">{{ ui.contact }}</a></li>
-      {%- endif %}
       {{- menu }}
     </ul>
     <div class="tools">
@@ -69,36 +61,17 @@
     <h1>{{ page.full_name | escape }}</h1>
     <p class="title">{{ page.title | escape }}</p>
     <p class="pitch">{{ page.pitch | escape }}</p>
-    <p class="buttons">
-      {%- if projects_id != "" %}
-      <a class="button primary" href="#{{ projects_id }}">{{ ui.projects }}</a>
-      {%- endif %}
-      {%- if cv != "" %}
-      <a class="button" href="{{ cv | relative_url }}">{{ cv_text | escape }}</a>
-      {%- endif %}
-      {%- if github != "" %}
-      <a class="button" href="{{ github }}">{{ github_text | escape }}</a>
-      {%- endif %}
-    </p>
+    {%- if has_links != "" %}
+    <ul class="links">
+      {%- if email != "" %}<li><a href="mailto:{{ email }}">{{ email_text | escape }}</a></li>{% endif %}
+      {%- if github != "" %}<li><a href="{{ github }}">{{ github_text | escape }}</a></li>{% endif %}
+      {%- if linkedin != "" %}<li><a href="{{ linkedin }}">{{ linkedin_text | escape }}</a></li>{% endif %}
+      {%- if cv != "" %}<li><a href="{{ cv | relative_url }}">{{ cv_text | escape }}</a></li>{% endif %}
+    </ul>
+    {%- endif %}
   </header>
 
   <main>
-    {%- if has_contact != "" %}
-    <section>
-      <h2 id="contact">{{ ui.contact }}</h2>
-      {%- if invitation != "" %}
-      <p>{{ invitation | escape }}</p>
-      {%- endif %}
-      <p class="buttons start">
-        {%- if email != "" %}<a class="button primary" href="mailto:{{ email }}">{{ email_text | escape }}</a>{% endif %}
-        {%- if linkedin != "" %}<a class="button" href="{{ linkedin }}">{{ linkedin_text | escape }}</a>{% endif %}
-        {%- if github != "" %}<a class="button" href="{{ github }}">{{ github_text | escape }}</a>{% endif %}
-      </p>
-      {%- if location != "" %}
-      <p class="muted">{{ location | escape }}</p>
-      {%- endif %}
-    </section>
-    {%- endif %}
     {%- for part in parts offset: 1 %}
     {%- assign pieces = part | split: '</h2>' %}
     {%- assign body = pieces[1] | strip %}
@@ -111,7 +84,6 @@
     </section>
     {%- endif %}
     {%- endfor %}
-
   </main>
 </body>
 </html>

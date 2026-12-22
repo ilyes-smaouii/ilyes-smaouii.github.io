@@ -1,8 +1,6 @@
 # Fixed words of the interface (buttons, menu). Page text is in content/.
 en:
   language: English
-  contact: Contact
-  projects: Projects
   cv: CV (PDF)
   currently: Currently
   email: Email
@@ -11,8 +9,6 @@ en:
   fields: { summary: Summary, status: Status, tags: Tags, repository: Repository, demo: Demo, image: Image }
 fr:
   language: Français
-  contact: Contact
-  projects: Projets
   cv: CV (PDF)
   currently: En ce moment
   email: E-mail

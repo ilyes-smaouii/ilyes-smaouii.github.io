@@ -5,7 +5,6 @@
   --text: #1f2328;
   --muted: #626971;
   --accent: #1d5fa8;
-  --on-accent: #ffffff;
   --line: #e0e0dc;
 }
 
@@ -17,7 +16,6 @@
     --text: #e3e4e6;
     --muted: #9aa1a9;
     --accent: #7db4f0;
-    --on-accent: #10131a;
     --line: #30353c;
   }
 }
@@ -29,7 +27,6 @@
   --text: #e3e4e6;
   --muted: #9aa1a9;
   --accent: #7db4f0;
-  --on-accent: #10131a;
   --line: #30353c;
 }
 
@@ -76,18 +73,17 @@ h1 { margin: 0.75rem 0 0; font-size: 2.1rem; line-height: 1.25; }
 .title { margin: 0.15rem 0; color: var(--muted); }
 .pitch { margin: 0.75rem auto; max-width: 32rem; font-size: 1.15rem; }
 
-.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 1.25rem 0 0; }
-.buttons.start { justify-content: flex-start; margin-top: 0.9rem; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.9rem 0 0; }
 .button { padding: 0.35rem 0.95rem; border: 1px solid var(--line); border-radius: 0.5rem; text-decoration: none; font-size: 0.95rem; }
 .button:hover { border-color: var(--accent); }
-.button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
 h2 { margin: 3rem 0 1.25rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--line); font-size: 1.35rem; }
 h3 { margin: 1.5rem 0 0; font-size: 1.08rem; }
 h4 { margin: 0.9rem 0 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
 p, ul { margin: 0.4rem 0; }
 ul { padding-left: 1.25rem; }
-.muted, .currently strong { color: var(--muted); }
+.currently strong { color: var(--muted); }
 .currently { margin-top: 0.9rem; padding-left: 0.8rem; border-left: 3px solid var(--accent); }
 
 .card { margin: 1rem 0; padding: 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; }
