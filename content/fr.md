@@ -2,7 +2,7 @@
 name: "Ilyes Smaoui"
 title: "Ingénieur logiciel"
 pitch: "Ingénieur logiciel C++ : Linux, systèmes à faible latence et sécurité des télécoms."
-currently: "Toujours en train d'apprendre, avec un large intérêt pour le génie logiciel."
+currently: "Toujours en train d'apprendre, avec un large intérêt pour l'informatique."
 photo: "/res/img/IS-PP-min.jpg"
 photo_alt: "Photo d'Ilyes Smaoui"
 cv_pdf: ""
@@ -10,7 +10,7 @@ email: "ilyes.smaoui@yahoo.fr"
 linkedin: "https://www.linkedin.com/in/ilyes-smaoui/"
 github: "https://github.com/ilyes-smaouii"
 location: "Région parisienne"
-contact_invitation: "Envie de parler de génie logiciel ? Écrivez-moi."
+contact_invitation: "Envie de parler d'informatique ? Écrivez-moi."
 ---
 
 ## À propos
