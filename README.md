@@ -22,10 +22,10 @@ The site is built by GitHub Pages (Jekyll) from `main`. All the page text is in 
 
 | File | Page |
 |---|---|
-| `content/en.md` | English, at `/en/` (the root address redirects here) |
+| `content/en.md` | English, at `/` (the default page) |
 | `content/fr.md` | French, at `/fr/` |
 
-- The block between the `---` lines holds the name, pitch, buttons and contact details. A field left as `""` is hidden.
+- The block between the `---` lines holds the name, pitch, buttons and contact details. A field left as `""` is hidden. A link field such as `email` or `github` takes its link text from `email_text`, `github_text` and so on; if empty, a default label is used.
 - `## Heading` makes a section and an entry in the top menu. A section with no text is hidden.
 - `### Title` makes an entry. With a `- Summary:`, `- Tags:`... list it becomes a project card (empty fields are hidden). With an `*italic*` dates line it joins a timeline. With only a comma-separated line it becomes tags.
 

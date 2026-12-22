@@ -6,6 +6,11 @@
 {%- assign github = page.github | default: "" -%}
 {%- assign location = page.location | default: "" -%}
 {%- assign invitation = page.contact_invitation | default: "" -%}
+{%- comment -%} A link field x takes its text from x_text, if filled in. {%- endcomment -%}
+{%- assign cv_text = page.cv_pdf_text | default: ui.cv -%}
+{%- assign email_text = page.email_text | default: ui.email -%}
+{%- assign linkedin_text = page.linkedin_text | default: "LinkedIn" -%}
+{%- assign github_text = page.github_text | default: "GitHub" -%}
 {%- assign currently = page.currently | default: "" -%}
 {%- assign photo = page.photo | default: "" -%}
 {%- assign has_contact = email | append: linkedin | append: github | append: location | append: invitation -%}
@@ -69,10 +74,10 @@
       <a class="button primary" href="#{{ projects_id }}">{{ ui.projects }}</a>
       {%- endif %}
       {%- if cv != "" %}
-      <a class="button" href="{{ cv | relative_url }}">{{ ui.cv }}</a>
+      <a class="button" href="{{ cv | relative_url }}">{{ cv_text | escape }}</a>
       {%- endif %}
       {%- if github != "" %}
-      <a class="button" href="{{ github }}">GitHub</a>
+      <a class="button" href="{{ github }}">{{ github_text | escape }}</a>
       {%- endif %}
     </p>
   </header>
@@ -98,9 +103,9 @@
       <p>{{ invitation | escape }}</p>
       {%- endif %}
       <p class="buttons start">
-        {%- if email != "" %}<a class="button primary" href="mailto:{{ email }}">{{ ui.email }}</a>{% endif %}
-        {%- if linkedin != "" %}<a class="button" href="{{ linkedin }}">LinkedIn</a>{% endif %}
-        {%- if github != "" %}<a class="button" href="{{ github }}">GitHub</a>{% endif %}
+        {%- if email != "" %}<a class="button primary" href="mailto:{{ email }}">{{ email_text | escape }}</a>{% endif %}
+        {%- if linkedin != "" %}<a class="button" href="{{ linkedin }}">{{ linkedin_text | escape }}</a>{% endif %}
+        {%- if github != "" %}<a class="button" href="{{ github }}">{{ github_text | escape }}</a>{% endif %}
       </p>
       {%- if location != "" %}
       <p class="muted">{{ location | escape }}</p>

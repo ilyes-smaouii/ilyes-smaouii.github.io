@@ -1,13 +1,17 @@
 url: https://ilyes-smaouii.github.io
 # No default GitHub theme: the site brings its own layout and style.
 theme: null
+plugins:
+  - jekyll-redirect-from
 # Page settings live here, so the files in content/ hold only text.
 defaults:
   - scope:
       path: "content/en.md"
     values:
       layout: default
-      permalink: /en/
+      permalink: /
+      # The former English address keeps working.
+      redirect_from: /en/
       lang: en
   - scope:
       path: "content/fr.md"
