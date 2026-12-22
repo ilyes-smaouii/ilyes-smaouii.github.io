@@ -1,9 +1,0 @@
-title: Ilyes Smaoui
-photo: /res/img/IS-PP-min.jpg
-# This repo is a user site, so it is served from the domain root.
-url: https://ilyes-smaouii.github.io
-# Not part of the website.
-exclude:
-  - README.md
-# No default GitHub theme: the site brings its own layout and style.
-theme: null

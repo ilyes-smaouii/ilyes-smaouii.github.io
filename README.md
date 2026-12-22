@@ -15,29 +15,3 @@ which I don't necessarily do too often.
 
 ### 2025/10/20
 Trying out some stuff.
-
-## Editing the site
-
-The site is built by GitHub Pages (Jekyll) from `main`. Change these text files and merge:
-
-| File | What it holds |
-|---|---|
-| `en.md` | English page, served at `/` |
-| `fr.md` | French page, served at `/fr/` |
-| `_data/links.csv` | Links under the name, one per row |
-| `_config.yml` | Name and photo |
-
-In `en.md` and `fr.md`, the block between the `---` lines holds the headline (keep the quotes). Below it is Markdown:
-
-```
-## Section
-
-### Title of an entry
-*Dates, place*
-
-A sentence or two.
-```
-
-To add a language, copy `en.md` and change `permalink`, `lang`, `lang_name`, `headline` and `photo_alt`.
-
-Layout: `_layouts/default.html`. Style: `assets/style.css`.
