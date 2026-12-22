@@ -1,0 +1,20 @@
+# Fixed words of the interface (buttons, menu). Page text is in content/.
+en:
+  language: English
+  contact: Contact
+  projects: Projects
+  cv: CV (PDF)
+  currently: Currently
+  email: Email
+  theme: Switch between light and dark theme
+  # Names of the project fields, as written in content/en.md.
+  fields: { summary: Summary, status: Status, tags: Tags, repository: Repository, demo: Demo, image: Image }
+fr:
+  language: Français
+  contact: Contact
+  projects: Projets
+  cv: CV (PDF)
+  currently: En ce moment
+  email: E-mail
+  theme: Changer de thème (clair ou sombre)
+  fields: { summary: Résumé, status: Statut, tags: Mots-clés, repository: Dépôt, demo: Démo, image: Image }

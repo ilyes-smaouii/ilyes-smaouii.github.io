@@ -15,3 +15,30 @@ which I don't necessarily do too often.
 
 ### 2025/10/20
 Trying out some stuff.
+
+## Editing the site
+
+The site is built by GitHub Pages (Jekyll) from `main`. All the page text is in two files:
+
+| File | Page |
+|---|---|
+| `content/en.md` | English, at `/en/` (the root address redirects here) |
+| `content/fr.md` | French, at `/fr/` |
+
+- The block between the `---` lines holds the name, pitch, buttons and contact details. A field left as `""` is hidden.
+- `## Heading` makes a section and an entry in the top menu. A section with no text is hidden.
+- `### Title` makes an entry. With a `- Summary:`, `- Tags:`... list it becomes a project card (empty fields are hidden). With an `*italic*` dates line it joins a timeline. With only a comma-separated line it becomes tags.
+
+Other files: `_layouts/default.html` (structure), `assets/style.css` (style), `assets/site.js` (theme button, cards), `_data/ui.yml` (button labels).
+
+## Preview before merging
+
+With Ruby installed:
+
+```
+gem install github-pages webrick
+git checkout <branch of the pull request>
+LANG=C.UTF-8 github-pages serve
+```
+
+Then open http://localhost:4000.

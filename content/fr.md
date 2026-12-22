@@ -1,5 +1,5 @@
 ---
-name: "Ilyes Smaoui"
+full_name: "Ilyes Smaoui"
 title: "Ingénieur logiciel"
 pitch: "Ingénieur logiciel C++ : Linux, systèmes à faible latence et sécurité des télécoms."
 currently: "Toujours en train d'apprendre, avec un large intérêt pour l'informatique."

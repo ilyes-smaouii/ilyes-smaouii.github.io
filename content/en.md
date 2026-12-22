@@ -1,5 +1,5 @@
 ---
-name: "Ilyes Smaoui"
+full_name: "Ilyes Smaoui"
 title: "Software engineer"
 pitch: "C++ software engineer with experience in Linux, low-latency systems and telecom security."
 currently: "Always learning, with a broad interest in software engineering."
