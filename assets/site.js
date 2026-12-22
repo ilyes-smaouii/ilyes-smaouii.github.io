@@ -49,9 +49,12 @@ function card(article) {
   const values = {};
   for (const item of list.children) {
     const match = item.textContent.match(/^\s*([^:]+?)\s*:\s*(.*)$/s);
-    const key = match && Object.keys(fields).find((k) => fields[k] === match[1]);
+    if (!match) return false;
+    // "Repository_text" holds the link text of "Repository".
+    const label = match[1].replace(/_text$/, "");
+    const key = Object.keys(fields).find((k) => fields[k] === label);
     if (!key) return false;
-    values[key] = match[2].trim();
+    values[label === match[1] ? key : key + "_text"] = match[2].trim();
   }
   list.remove();
 
@@ -77,7 +80,7 @@ function card(article) {
   const links = el("p", "buttons start");
   for (const key of ["repository", "demo"]) {
     if (!/^(https?:\/\/|\/)/.test(values[key] || "")) continue;
-    const a = el("a", "button", fields[key]);
+    const a = el("a", "button", values[key + "_text"] || fields[key]);
     a.href = values[key];
     links.append(a);
   }
