@@ -47,10 +47,10 @@
 <body data-fields='{{ ui.fields | jsonify }}'>
   <nav class="bar">
     <ul class="menu">
-      {{- menu }}
       {%- if has_contact != "" %}
       <li><a href="#contact">{{ ui.contact }}</a></li>
       {%- endif %}
+      {{- menu }}
     </ul>
     <div class="tools">
       {%- for v in versions %}
@@ -83,19 +83,6 @@
   </header>
 
   <main>
-    {%- for part in parts offset: 1 %}
-    {%- assign pieces = part | split: '</h2>' %}
-    {%- assign body = pieces[1] | strip %}
-    {%- if body != "" %}
-    <section>
-      <h2 id="{{ part }}
-      {%- if forloop.first and currently != "" %}
-      <p class="currently"><strong>{{ ui.currently }}</strong> {{ currently | escape }}</p>
-      {%- endif %}
-    </section>
-    {%- endif %}
-    {%- endfor %}
-
     {%- if has_contact != "" %}
     <section>
       <h2 id="contact">{{ ui.contact }}</h2>
@@ -112,6 +99,19 @@
       {%- endif %}
     </section>
     {%- endif %}
+    {%- for part in parts offset: 1 %}
+    {%- assign pieces = part | split: '</h2>' %}
+    {%- assign body = pieces[1] | strip %}
+    {%- if body != "" %}
+    <section>
+      <h2 id="{{ part }}
+      {%- if forloop.first and currently != "" %}
+      <p class="currently"><strong>{{ ui.currently }}</strong> {{ currently | escape }}</p>
+      {%- endif %}
+    </section>
+    {%- endif %}
+    {%- endfor %}
+
   </main>
 </body>
 </html>
