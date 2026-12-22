@@ -2,7 +2,7 @@
 name: "Ilyes Smaoui"
 title: "Software engineer"
 pitch: "C++ software engineer with experience in Linux, low-latency systems and telecom security."
-currently: "Deepening my knowledge of Linux system programming."
+currently: "Always learning, with a broad interest in software engineering."
 photo: "/res/img/IS-PP-min.jpg"
 photo_alt: "Photo of Ilyes Smaoui"
 cv_pdf: ""
@@ -10,7 +10,7 @@ email: "ilyes.smaoui@yahoo.fr"
 linkedin: "https://www.linkedin.com/in/ilyes-smaoui/"
 github: "https://github.com/ilyes-smaouii"
 location: "Paris area"
-contact_invitation: "Want to talk about C++, Linux or networking? Send me an email."
+contact_invitation: "Want to talk about software engineering? Send me an email."
 ---
 
 ## About
