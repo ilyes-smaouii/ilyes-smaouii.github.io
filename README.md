@@ -18,26 +18,27 @@ Trying out some stuff.
 
 ## Editing the site
 
-The site is built by GitHub Pages (Jekyll) from `main`. Change these text files and merge:
+The site is built by GitHub Pages (Jekyll) from `main`. All the page text is in two files:
 
-| File | What it holds |
+| File | Page |
 |---|---|
-| `en.md` | English page, served at `/` |
-| `fr.md` | French page, served at `/fr/` |
-| `_data/links.csv` | Links under the name, one per row |
-| `_config.yml` | Name and photo |
+| `content/en.md` | English, at `/en/` (the root address redirects here) |
+| `content/fr.md` | French, at `/fr/` |
 
-In `en.md` and `fr.md`, the block between the `---` lines holds the headline (keep the quotes). Below it is Markdown:
+- The block between the `---` lines holds the name, pitch, buttons and contact details. A field left as `""` is hidden.
+- `## Heading` makes a section and an entry in the top menu. A section with no text is hidden.
+- `### Title` makes an entry. With a `- Summary:`, `- Tags:`... list it becomes a project card (empty fields are hidden). With an `*italic*` dates line it joins a timeline. With only a comma-separated line it becomes tags.
+
+Other files: `_layouts/default.html` (structure), `assets/style.css` (style), `assets/site.js` (theme button, cards), `_data/ui.yml` (button labels).
+
+## Preview before merging
+
+With Ruby installed:
 
 ```
-## Section
-
-### Title of an entry
-*Dates, place*
-
-A sentence or two.
+gem install github-pages webrick
+git checkout <branch of the pull request>
+LANG=C.UTF-8 github-pages serve
 ```
 
-To add a language, copy `en.md` and change `permalink`, `lang`, `lang_name`, `headline` and `photo_alt`.
-
-Layout: `_layouts/default.html`. Style: `assets/style.css`.
+Then open http://localhost:4000.

@@ -1,34 +1,112 @@
+{%- assign ui = site.data.ui[page.lang] -%}
+{%- assign versions = site.pages | where_exp: "p", "p.lang" | sort: "lang" -%}
+{%- assign cv = page.cv_pdf | default: "" -%}
+{%- assign email = page.email | default: "" -%}
+{%- assign linkedin = page.linkedin | default: "" -%}
+{%- assign github = page.github | default: "" -%}
+{%- assign location = page.location | default: "" -%}
+{%- assign invitation = page.contact_invitation | default: "" -%}
+{%- assign currently = page.currently | default: "" -%}
+{%- assign photo = page.photo | default: "" -%}
+{%- assign has_contact = email | append: linkedin | append: github | append: location | append: invitation -%}
+{%- comment -%} Cut the page text at each "## " heading to build the menu. {%- endcomment -%}
+{%- assign parts = content | split: '<h2 id="' -%}
+{%- assign projects_id = "" -%}
+{%- assign tags_label = ui.fields.tags | append: ":" -%}
+{%- capture menu -%}
+  {%- for part in parts offset: 1 -%}
+    {%- assign id = part | split: '"' | first -%}
+    {%- assign pieces = part | split: '</h2>' -%}
+    {%- assign heading = pieces[0] | split: '">' | last -%}
+    {%- assign body = pieces[1] | strip -%}
+    {%- if body != "" %}
+      <li><a href="#{{ id }}">{{ heading }}</a></li>
+      {%- if body contains tags_label %}{% assign projects_id = id %}{% endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
 <!DOCTYPE html>
 <html lang="{{ page.lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.title | escape }}</title>
-  <meta name="description" content="{{ site.title | escape }} - {{ page.headline | escape }}">
-  {%- assign versions = site.pages | where_exp: "p", "p.lang" | sort: "lang" %}
+  <title>{{ page.full_name | escape }} - {{ page.title | escape }}</title>
+  <meta name="description" content="{{ page.pitch | escape }}">
   {%- for v in versions %}
   <link rel="alternate" hreflang="{{ v.lang }}" href="{{ v.url | absolute_url }}">
   {%- endfor %}
+  <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
 </head>
-<body>
-  <header>
-    <nav class="languages">
-      {%- for v in versions %}
-      <a href="{{ v.url | relative_url }}" lang="{{ v.lang }}" hreflang="{{ v.lang }}"{% if v.lang == page.lang %} aria-current="page"{% endif %}>{{ v.lang_name }}</a>
-      {%- endfor %}
-    </nav>
-    <img src="{{ site.photo | relative_url }}" alt="{{ page.photo_alt | escape }}" width="128" height="128">
-    <h1>{{ site.title | escape }}</h1>
-    <p class="headline">{{ page.headline | escape }}</p>
-    <ul class="links">
-      {%- for link in site.data.links %}
-      <li><a href="{{ link.url }}">{{ link.label }}</a></li>
-      {%- endfor %}
+<body data-fields='{{ ui.fields | jsonify }}'>
+  <nav class="bar">
+    <ul class="menu">
+      {{- menu }}
+      {%- if has_contact != "" %}
+      <li><a href="#contact">{{ ui.contact }}</a></li>
+      {%- endif %}
     </ul>
+    <div class="tools">
+      {%- for v in versions %}
+      {%- if v.lang != page.lang %}
+      <a href="{{ v.url | relative_url }}" lang="{{ v.lang }}" hreflang="{{ v.lang }}" title="{{ site.data.ui[v.lang].language }}">{{ v.lang | upcase }}</a>
+      {%- endif %}
+      {%- endfor %}
+      <button type="button" id="theme" aria-label="{{ ui.theme }}" title="{{ ui.theme }}">◐</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    {%- if photo != "" %}
+    <img src="{{ photo | relative_url }}" alt="{{ page.photo_alt | escape }}" width="128" height="128">
+    {%- endif %}
+    <h1>{{ page.full_name | escape }}</h1>
+    <p class="title">{{ page.title | escape }}</p>
+    <p class="pitch">{{ page.pitch | escape }}</p>
+    <p class="buttons">
+      {%- if projects_id != "" %}
+      <a class="button primary" href="#{{ projects_id }}">{{ ui.projects }}</a>
+      {%- endif %}
+      {%- if cv != "" %}
+      <a class="button" href="{{ cv | relative_url }}">{{ ui.cv }}</a>
+      {%- endif %}
+      {%- if github != "" %}
+      <a class="button" href="{{ github }}">GitHub</a>
+      {%- endif %}
+    </p>
   </header>
+
   <main>
-    {{ content }}
+    {%- for part in parts offset: 1 %}
+    {%- assign pieces = part | split: '</h2>' %}
+    {%- assign body = pieces[1] | strip %}
+    {%- if body != "" %}
+    <section>
+      <h2 id="{{ part }}
+      {%- if forloop.first and currently != "" %}
+      <p class="currently"><strong>{{ ui.currently }}</strong> {{ currently | escape }}</p>
+      {%- endif %}
+    </section>
+    {%- endif %}
+    {%- endfor %}
+
+    {%- if has_contact != "" %}
+    <section>
+      <h2 id="contact">{{ ui.contact }}</h2>
+      {%- if invitation != "" %}
+      <p>{{ invitation | escape }}</p>
+      {%- endif %}
+      <p class="buttons start">
+        {%- if email != "" %}<a class="button primary" href="mailto:{{ email }}">{{ ui.email }}</a>{% endif %}
+        {%- if linkedin != "" %}<a class="button" href="{{ linkedin }}">LinkedIn</a>{% endif %}
+        {%- if github != "" %}<a class="button" href="{{ github }}">GitHub</a>{% endif %}
+      </p>
+      {%- if location != "" %}
+      <p class="muted">{{ location | escape }}</p>
+      {%- endif %}
+    </section>
+    {%- endif %}
   </main>
 </body>
 </html>
