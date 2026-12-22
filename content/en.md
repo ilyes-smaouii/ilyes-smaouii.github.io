@@ -95,7 +95,7 @@ Git, CMake, Docker, TeamCity, Wireshark, Nmap, automated testing, benchmarking
 ### Spoken languages
 French (native), English (fluent, C2), Italian (B2), Arabic (B1), Spanish (B1)
 
-## Experience and education
+## Experience
 
 ### Graduate Quantitative Developer, WEBB Traders (Paris)
 *January - May 2026*
@@ -114,7 +114,7 @@ French (native), English (fluent, C2), Italian (B2), Arabic (B1), Spanish (B1)
 
 - Security assessments and internal research on 4G/5G radio access networks and telecom equipment.
 
-### Education
+## Education
 
 - **Sup Galilée**: engineering degree in Computer Science (Master's equivalent), 2021 - 2025
 - **University of Milan**: academic exchange in Computer Science, 2023 - 2024
