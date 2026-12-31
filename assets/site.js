@@ -1,3 +1,11 @@
+// Purpose: the page's scripts. Loaded by _layouts/default.html, after the page.
+// Two independent parts:
+//  1. the light/dark theme button;
+//  2. dressing up each section: group() wraps every "###" entry in an <article>,
+//     card() turns it into a project card if it has a field list. Otherwise the
+//     section becomes a timeline or a tag list. el(), chips() and splitList()
+//     are small helpers for both.
+
 // Theme button. Without a choice, the page follows the system setting.
 document.getElementById("theme").addEventListener("click", () => {
   const root = document.documentElement;
@@ -43,6 +51,8 @@ function group(section) {
 }
 
 // An entry that starts with "- Summary: ..., - Tags: ..." is a project.
+// Read the list into values first, and give up (return false) on any unknown
+// field, so an ordinary list is left as it is. Only then rebuild the entry.
 function card(article) {
   const list = article.querySelector(":scope > h3 + ul");
   if (!list) return false;

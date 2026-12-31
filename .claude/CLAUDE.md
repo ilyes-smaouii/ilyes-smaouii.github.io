@@ -1,8 +1,8 @@
 ---
 file: .claude/CLAUDE.md
-purpose: AI context for my portfolio site. Goal, rules and status.
+purpose: AI context for my portfolio site. Goal and rules.
 load_when: Always, in this repo.
-last_updated: [2026-12-22]
+last_updated: [2026-12-31]
 ---
 
 # My portfolio site (is-portfolio)
@@ -21,12 +21,8 @@ A small one-page portfolio on GitHub Pages (this repo). Quick to ship.
 - The older pages and PDF files in this repo can be out of date : don't use them as a source of facts.
 - Keep AI context under `.claude/`, which GitHub Pages does not publish by default.
 
-## Not decided yet
-- **Stack.**
-- **Page outline.**
+## Site
+Stack, files and how to edit : `README.md`, "Editing the site".
 
 ## What I want
-I update plain-text content files (Markdown, CSV or similar) and the website changes. Layout and technical choices are a separate matter, handled apart from the content.
-
-## Status (as of [2026-12-22])
-Content and layout are still being set up.
+I update the plain-text files in `content/` and the website changes. Layout and technical choices are a separate matter, handled apart from the content.
