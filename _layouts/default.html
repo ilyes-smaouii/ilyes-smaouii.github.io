@@ -1,3 +1,9 @@
+{%- comment -%}
+  Purpose: the structure of both pages (content/en.md and content/fr.md).
+  Reads the page's header fields and text, plus the fixed words in _data/ui.yml.
+  Builds the top menu, the header and one section per second-level heading;
+  assets/site.js then turns entries into cards, tags and a timeline.
+{%- endcomment -%}
 {%- assign ui = site.data.ui[page.lang] -%}
 {%- assign versions = site.pages | where_exp: "p", "p.lang" | sort: "lang" -%}
 {%- assign cv = page.cv_pdf | default: "" -%}

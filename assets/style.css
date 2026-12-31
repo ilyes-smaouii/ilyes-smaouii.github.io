@@ -1,3 +1,8 @@
+/* Purpose: the whole look of the site. Loaded by _layouts/default.html.
+   Order: colours (light, then dark twice: system setting and theme button),
+   page basics, top bar, header, headings and text, then the cards, tags and
+   timeline that assets/site.js creates. */
+
 :root {
   color-scheme: light;
   --bg: #fdfdfc;
